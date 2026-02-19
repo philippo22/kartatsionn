@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КАРТАЦИОН - Интерактивная карта донатов</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="header">
+        <h1 class="glow-text">🎯 КАРТАЦИОН</h1>
+        <div class="stats">
+            <div class="stat-item">💰 Баланс: <span id="balance">0</span> ₽</div>
+            <div class="stat-item">📏 Куплено метров: <span id="totalMeters">0</span></div>
+            <div class="stat-item">🎲 Режим: <span id="modeStatus">Обычный</span></div>
+        </div>
+        <div class="controls">
+            <button class="btn-dice" onclick="toggleDiceMode()">🎲 Активировать кубик</button>
+            <button class="btn-center" onclick="centerMap()">📍 Центр</button>
+            <button class="btn-reset" onclick="resetMap()">🔄 Сброс</button>
+        </div>
+    </div>
+
+    <div class="map-container">
+        <div id="map"></div>
+    </div>
+
+    <div class="price-indicator">
+        💵 1 метр = 100 ₽
+    </div>
+
+    <div class="donate-panel">
+        <h3>📥 Пул донатов на одобрение</h3>
+        <div id="donateQueue" class="donate-queue"></div>
+    </div>
+
+    <div class="info-panel">
+        <h3>📊 Активные территории</h3>
+        <div id="territories" class="territories-list"></div>
+    </div>
+
+    <div class="top-donaters">
+        <h3>🏆 Топ спонсоры</h3>
+        <div id="topDonaters" class="top-list"></div>
+    </div>
+
+    <div class="add-donate-form">
+        <h3>➕ Добавить тестовый донат</h3>
+        <input type="text" id="testName" placeholder="Имя" value="Иван">
+        <input type="number" id="testAmount" placeholder="Сумма" value="500">
+        <input type="text" id="testMessage" placeholder="Сообщение" value="Круто!">
+        <button onclick="addTestDonate()">🎁 Отправить</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
